@@ -1,0 +1,85 @@
+{% extends 'base.html' %} {% block title %}Watch History{% endblock %} {% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-white">
+        📜 Watch History
+    </h2>
+
+    {% if history %}
+
+    <div class="row">
+
+        {% for item in history %}
+
+        <div class="col-lg-6 mb-4">
+
+            <div class="card bg-dark text-white border-secondary shadow">
+
+                <div class="row g-0">
+
+                    <div class="col-4">
+
+                        {% if item.movie.poster %}
+                        <img src="{{ item.movie.poster.url }}" class="img-fluid rounded-start" alt="{{ item.movie.title }}" style="height:220px; object-fit:cover;"> {% else %}
+                        <img src="https://via.placeholder.com/300x450?text=No+Poster" class="img-fluid rounded-start" alt="No Poster" style="height:220px; object-fit:cover;"> {% endif %}
+
+                    </div>
+
+                    <div class="col-8">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title">
+                                {{ item.movie.title }}
+                            </h4>
+
+                            <p class="text-light mb-2">
+                                <strong>Watched:</strong> {{ item.watched_at|date:"d M Y, h:i A" }}
+                            </p>
+
+                            <p class="text-light mb-3">
+                                <strong>Last Position:</strong> {{ item.last_position }} seconds
+                            </p>
+
+                            <a href="{% url 'movie_detail' item.movie.id %}" class="btn btn-danger btn-sm">
+
+                                ▶ Continue Watching
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center mt-5">
+
+        <h4 class="text-secondary">
+            📜 No watch history available.
+        </h4>
+
+        <a href="{% url 'home' %}" class="btn btn-danger mt-3">
+
+            Browse Movies
+
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

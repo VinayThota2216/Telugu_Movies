@@ -1,0 +1,310 @@
+/* ===========================
+   Global
+=========================== */
+
+body {
+    background: #141414;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* ===========================
+   Navbar
+=========================== */
+
+.navbar {
+    background: #000;
+}
+
+
+/* ===========================
+   Banner
+=========================== */
+
+.banner {
+    height: 70vh;
+    background: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .8)), url("../images/banner.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+
+
+/* ===========================
+   Movie Card
+=========================== */
+
+.movie-card {
+    background: #1f1f1f;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all .3s ease;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .4);
+}
+
+.movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(229, 9, 20, .5);
+}
+
+.movie-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: .3s;
+}
+
+.movie-card:hover img {
+    opacity: .85;
+    transform: scale(1.03);
+}
+
+.movie-info {
+    padding: 15px;
+}
+
+.movie-info h5 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.movie-info p {
+    color: #cccccc;
+}
+
+
+/* ===========================
+   Buttons
+=========================== */
+
+.btn-danger {
+    border-radius: 20px;
+    padding: 8px 20px;
+    transition: .3s;
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+}
+
+
+/* ===========================
+   Favorite Button
+=========================== */
+
+.favorite-btn {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 28px;
+    border-radius: 50%;
+    transition: all .3s ease;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.2);
+    background: rgba(229, 9, 20, .15);
+}
+
+
+/* ===========================
+   Username
+=========================== */
+
+.username {
+    color: white;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+
+/* ===========================
+   Dropdown Menu
+=========================== */
+
+.dropdown-menu {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 10px;
+    min-width: 190px;
+    padding: 8px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .5);
+}
+
+.dropdown-item {
+    color: white;
+    padding: 10px 18px;
+    transition: .3s;
+}
+
+.dropdown-item:hover {
+    background: #E50914;
+    color: white;
+}
+
+.dropdown-divider {
+    border-color: #444;
+}
+
+.dropdown-toggle {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    padding: 0 8px;
+}
+
+.dropdown-toggle:hover {
+    color: #E50914;
+}
+
+.dropdown-toggle:focus {
+    box-shadow: none;
+}
+
+.dropdown-toggle::after {
+    display: none;
+}
+
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media (max-width: 992px) {
+    .banner {
+        height: 55vh;
+    }
+    .movie-card img {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .banner {
+        height: 45vh;
+        text-align: center;
+    }
+    .banner h1 {
+        font-size: 40px;
+    }
+    .movie-card img {
+        height: 260px;
+    }
+}
+
+@media (max-width: 576px) {
+    .movie-card img {
+        height: 220px;
+    }
+    .username {
+        display: none;
+    }
+}
+
+
+/* ===========================
+   Profile Page
+=========================== */
+
+.card {
+    border-radius: 18px;
+}
+
+.card-body p {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.card-body strong {
+    color: #E50914;
+}
+
+.btn {
+    border-radius: 25px;
+    transition: all .3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+hr {
+    opacity: .3;
+}
+
+
+/* Upload Cards */
+
+.upload-card {
+    background: #1f1f1f;
+    border: 1px solid #333;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.upload-card input,
+.upload-card textarea,
+.upload-card select {
+    background: #2a2a2a;
+    color: white;
+    border: 1px solid #444;
+}
+
+.upload-card input:focus,
+.upload-card textarea:focus,
+.upload-card select:focus {
+    background: #2a2a2a;
+    color: white;
+    border-color: #E50914;
+    box-shadow: none;
+}
+
+.video-player {
+    background: black;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.video-player video {
+    width: 100%;
+}
+
+.status-approved {
+    color: #28a745;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #ffc107;
+    font-weight: bold;
+}
+
+.status-rejected {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+.my-video-card {
+    background: #1f1f1f;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.my-video-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(229, 9, 20, .4);
+}
+
+.upload-guidelines {
+    background: #2b1d1d;
+    border-left: 5px solid #E50914;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}

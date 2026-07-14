@@ -1,0 +1,71 @@
+{% extends "base.html" %} {% block title %} My Videos {% endblock %} {% block content %}
+
+<h2 class="mb-4">
+
+    🎬 My Uploaded Videos
+
+</h2>
+
+<div class="row">
+
+    {% for movie in movies %}
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card bg-dark text-white">
+
+            <img src="{{ movie.poster.url }}" class="card-img-top">
+
+            <div class="card-body">
+
+                <h5>{{ movie.title }}</h5>
+
+                <p>
+
+                    Status: {% if movie.status == "Approved" %}
+
+                    <span class="text-success">
+
+                        Approved
+
+                    </span> {% elif movie.status == "Pending" %}
+
+                    <span class="text-warning">
+
+                        Pending
+
+                    </span> {% else %}
+
+                    <span class="text-danger">
+
+                        Rejected
+
+                    </span> {% endif %}
+
+                </p>
+
+                <a href="{% url 'play_video' movie.id %}" class="btn btn-danger">
+
+                    Watch
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <h4>
+
+        No uploaded videos.
+
+    </h4>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

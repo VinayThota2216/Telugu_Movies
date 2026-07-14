@@ -1,0 +1,99 @@
+{% extends 'base.html' %} {% block title %} My Profile {% endblock %} {% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6 col-md-8">
+
+            <div class="card bg-dark text-white shadow-lg border-0 rounded-4">
+
+                <div class="card-body text-center p-5">
+
+                    <!-- Profile Icon -->
+
+                    <div class="mb-4">
+
+                        <span style="font-size:90px;">
+                            👤
+                        </span>
+
+                    </div>
+
+                    <!-- Heading -->
+
+                    <h2 class="mb-3">
+
+                        Welcome,
+
+                        <span class="text-danger">
+
+                            {{ request.user.username }}
+
+                        </span>
+
+                    </h2>
+
+                    <hr class="border-secondary">
+
+                    <!-- User Information -->
+
+                    <div class="text-start mt-4">
+
+                        <p>
+
+                            <strong>Username :</strong> {{ request.user.username }}
+
+                        </p>
+
+                        <p>
+
+                            <strong>Email :</strong> {{ request.user.email }}
+
+                        </p>
+
+                    </div>
+
+                    <hr class="border-secondary">
+
+                    <!-- Navigation Buttons -->
+
+                    <div class="d-grid gap-2 mt-4">
+
+                        <a href="{% url 'home' %}" class="btn btn-outline-light">
+
+                            🏠 Home
+
+                        </a>
+
+                        <a href="{% url 'favorites' %}" class="btn btn-outline-danger">
+
+                            ❤️ Favorites
+
+                        </a>
+
+                        <a href="{% url 'watch_history' %}" class="btn btn-outline-warning">
+
+                            📜 Watch History
+
+                        </a>
+
+                        <a href="{% url 'logout' %}" class="btn btn-danger">
+
+                            🚪 Logout
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

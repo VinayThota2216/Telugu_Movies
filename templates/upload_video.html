@@ -1,0 +1,50 @@
+{% extends "base.html" %} {% block title %}Upload Video{% endblock %} {% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white text-center">
+                    <h3>Upload Video</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Title</label> {{ form.title }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label> {{ form.description }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Upload Video</label> {{ form.video_file }}
+                        </div>
+
+                        <div class="text-center">
+                            <p><strong>OR</strong></p>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">YouTube Video URL</label> {{ form.youtube_id }}
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100">
+                            Upload
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

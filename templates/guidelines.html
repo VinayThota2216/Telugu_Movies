@@ -1,0 +1,99 @@
+{% extends "base.html" %} {% block title %} Community Guidelines {% endblock %} {% block content %}
+
+<div class="container mt-5">
+
+    <div class="card bg-dark text-white shadow-lg">
+
+        <div class="card-header bg-danger">
+
+            <h2>📜 Video Upload Guidelines</h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <h4>Before uploading any video, you must agree to these rules:</h4>
+
+            <hr>
+
+            <ul class="list-group">
+
+                <li class="list-group-item bg-dark text-white">
+
+                    ✅ Upload only videos that you own or have permission to share.
+
+                </li>
+
+                <li class="list-group-item bg-dark text-white">
+
+                    🚫 No nudity or sexually explicit content.
+
+                </li>
+
+                <li class="list-group-item bg-dark text-white">
+
+                    🚫 No pornography.
+
+                </li>
+
+                <li class="list-group-item bg-dark text-white">
+
+                    🚫 No hate speech, harassment, or abusive content.
+
+                </li>
+
+                <li class="list-group-item bg-dark text-white">
+
+                    🚫 No violent or disturbing content.
+
+                </li>
+
+                <li class="list-group-item bg-dark text-white">
+
+                    🚫 No copyrighted movies or TV shows without permission.
+
+                </li>
+
+                <li class="list-group-item bg-dark text-white">
+
+                    ✅ Upload clear thumbnails.
+
+                </li>
+
+                <li class="list-group-item bg-dark text-white">
+
+                    ✅ Use the correct title and category.
+
+                </li>
+
+                <li class="list-group-item bg-dark text-white">
+
+                    ⏳ Every upload is reviewed before it becomes public.
+
+                </li>
+
+            </ul>
+
+            <div class="alert alert-warning mt-4">
+
+                <strong>Important:</strong> If your upload violates these guidelines, it will be rejected, and repeated violations may result in your account being suspended.
+
+            </div>
+
+            <div class="text-center mt-4">
+
+                <a href="{% url 'upload_video' %}" class="btn btn-danger btn-lg">
+
+I Agree — Upload Video
+
+</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

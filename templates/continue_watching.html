@@ -1,0 +1,13 @@
+<h2>{{ movie.title }}</h2>
+
+<p>
+    Continue watching from
+
+    {{ history.last_position }} seconds
+</p>
+
+<video width="800" controls>
+
+    <source src="{{ movie.video.url }}" type="video/mp4">
+
+</video>

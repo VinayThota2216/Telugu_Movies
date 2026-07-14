@@ -1,0 +1,13 @@
+<h2>{{ genre }} Movies</h2>
+
+{% for movie in movies %}
+
+<h3>{{ movie.title }}</h3>
+
+<p>{{ movie.genre }}</p>
+
+{% empty %}
+
+<p>No movies found.</p>
+
+{% endfor %}

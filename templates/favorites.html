@@ -1,0 +1,106 @@
+{% extends 'base.html' %} {% block title %} My Favorites {% endblock %} {% block content %}
+
+<div class="container mt-4">
+
+    <!-- Top Navigation -->
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+
+        <a href="{% url 'home' %}" class="btn btn-outline-light mb-2">
+            ← Back to Home
+        </a>
+
+        <h2 class="text-danger m-0">
+            ❤️ My Favorite Movies
+        </h2>
+
+        <div class="mb-2">
+
+            <a href="{% url 'profile' %}" class="btn btn-outline-info me-2">
+                👤 Profile
+            </a>
+
+            <a href="{% url 'watch_history' %}" class="btn btn-outline-warning">
+                📜 History
+            </a>
+
+        </div>
+
+    </div>
+
+    {% if favorites %}
+
+    <div class="row">
+
+        {% for favorite in favorites %}
+
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+
+            <div class="card bg-dark text-white h-100 shadow border-0">
+
+                {% if favorite.movie.poster %}
+
+                <img src="{{ favorite.movie.poster.url }}" class="card-img-top" alt="{{ favorite.movie.title }}" style="height:350px; object-fit:cover;"> {% else %}
+
+                <img src="https://via.placeholder.com/300x450?text=No+Poster" class="card-img-top" alt="No Poster" style="height:350px; object-fit:cover;"> {% endif %}
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        {{ favorite.movie.title }}
+                    </h5>
+
+                    {% if favorite.movie.genre %}
+                    <p class="text-secondary mb-2">
+                        🎭 {{ favorite.movie.genre }}
+                    </p>
+                    {% endif %} {% if favorite.movie.year %}
+                    <p class="text-secondary">
+                        📅 {{ favorite.movie.year }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+                <div class="card-footer bg-dark border-0">
+
+                    <a href="{% url 'movie_detail' favorite.movie.id %}" class="btn btn-danger w-100">
+
+                        ▶ Watch Now
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center mt-5">
+
+        <h3 class="text-secondary">
+            ❤️ No Favorite Movies Yet
+        </h3>
+
+        <p class="text-light">
+            Add movies to your favorites to see them here.
+        </p>
+
+        <a href="{% url 'home' %}" class="btn btn-danger mt-3">
+
+            Browse Movies
+
+        </a>
+
+    </div>
+
+    {% endif %}
+</div>
+
+{% endblock %}

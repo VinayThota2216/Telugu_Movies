@@ -1,0 +1,122 @@
+{% extends "base.html" %} {% block title %} Pending Video Approvals {% endblock %} {% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-danger">
+        🎬 Pending Video Approvals
+    </h2>
+
+    {% if movies %}
+
+    <div class="row">
+
+        {% for movie in movies %}
+
+        <div class="col-lg-4 col-md-6 mb-4">
+
+            <div class="card bg-dark text-white h-100 shadow">
+
+                {% if movie.poster %}
+                <img src="{{ movie.poster.url }}" class="card-img-top" style="height:350px;object-fit:cover;"> {% endif %}
+
+                <div class="card-body">
+
+                    <h4>{{ movie.title }}</h4>
+
+                    <p class="text-secondary">
+
+                        {{ movie.description|truncatewords:20 }}
+
+                    </p>
+
+                    <hr>
+
+                    <p>
+                        <strong>Uploader:</strong> {% if movie.uploaded_by %} {{ movie.uploaded_by.username }} {% else %} Admin {% endif %}
+                    </p>
+
+                    <p>
+
+                        <strong>Genre:</strong> {{ movie.genre }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Language:</strong> {{ movie.language }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Release:</strong> {{ movie.release_year }}
+
+                    </p>
+
+                    <p>
+
+                        <strong>Status:</strong>
+
+                        <span class="badge bg-warning text-dark">
+
+                            {{ movie.status }}
+
+                        </span>
+
+                    </p>
+
+                </div>
+
+                <div class="card-footer bg-black text-center">
+
+                    <a href="{% url 'movie_detail' movie.id %}" class="btn btn-primary mb-2 w-100">
+
+                        👁 Preview
+
+                    </a>
+
+                    <a href="{% url 'approve_video' movie.id %}" class="btn btn-success w-100 mb-2">
+
+                        ✅ Approve
+
+                    </a>
+
+                    <a href="{% url 'reject_video' movie.id %}" class="btn btn-danger w-100">
+
+                        ❌ Reject
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="alert alert-success text-center">
+
+        <h3>
+
+            🎉 No Pending Videos
+
+        </h3>
+
+        <p>
+
+            All uploaded videos have already been reviewed.
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

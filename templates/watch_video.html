@@ -1,0 +1,86 @@
+{% extends "base.html" %} {% block title %} {{ movie.title }} {% endblock %} {% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-danger">
+        🎬 {{ movie.title }}
+    </h2>
+
+    <div class="card bg-dark border-0 shadow-lg">
+
+        <div class="card-body">
+
+            {% if movie.video_file %}
+
+            <video class="w-100 rounded" controls autoplay poster="{{ movie.banner.url }}">
+
+                <source src="{{ movie.video_file.url }}" type="video/mp4">
+
+                Your browser does not support HTML5 video.
+
+            </video> {% elif movie.youtube_id %}
+
+            <div class="ratio ratio-16x9">
+
+                <iframe src="https://www.youtube-nocookie.com/embed/{{ movie.youtube_id }}" allowfullscreen>
+                </iframe>
+
+            </div>
+
+            {% else %}
+
+            <div class="alert alert-warning text-center">
+
+                <h4>No video available.</h4>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+
+        <h3>{{ movie.title }}</h3>
+
+        <p>{{ movie.description }}</p>
+
+        <table class="table table-dark">
+
+            <tr>
+                <th>Genre</th>
+                <td>{{ movie.genre }}</td>
+            </tr>
+
+            <tr>
+                <th>Language</th>
+                <td>{{ movie.language }}</td>
+            </tr>
+
+            <tr>
+                <th>Views</th>
+                <td>{{ movie.views }}</td>
+            </tr>
+
+            <tr>
+                <th>Uploaded By</th>
+                <td>
+                    {% if movie.uploaded_by %} {{ movie.uploaded_by.username }} {% else %} Admin {% endif %}
+                </td>
+            </tr>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'home' %}" class="btn btn-secondary">
+
+        ← Back
+
+    </a>
+
+</div>
+
+{% endblock %}
